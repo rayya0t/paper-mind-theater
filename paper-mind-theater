@@ -1,0 +1,1434 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Panggung Pikiran — Moonlight Theater</title>
+
+<style>
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    min-height: 100vh;
+    background:
+        #111515;
+    color: #eee;
+    font-family:
+        Georgia,
+        "Times New Roman",
+        serif;
+
+    overflow-x: hidden;
+}
+
+
+/* =========================
+   MAIN
+========================= */
+
+.game {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+
+/* =========================
+   HEADER
+========================= */
+
+header {
+    height: 70px;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    padding: 0 30px;
+
+    background:
+        linear-gradient(
+            180deg,
+            #171b1a,
+            #0d1110
+        );
+
+    border-bottom:
+        1px solid #806b4d;
+
+    position: relative;
+    z-index: 20;
+}
+
+.logo {
+    color: #d8bd7b;
+
+    font-size: 21px;
+
+    letter-spacing: 3px;
+
+    text-shadow:
+        0 0 15px rgba(216,189,123,.25);
+}
+
+.chapter {
+    color: #aaa;
+
+    font-size: 12px;
+
+    letter-spacing: 1px;
+}
+
+
+/* =========================
+   THEATER
+========================= */
+
+.theater {
+
+    position: relative;
+
+    width: min(1100px, 94vw);
+
+    height: min(720px, 82vh);
+
+    min-height: 560px;
+
+    margin: 25px auto;
+
+    overflow: hidden;
+
+    background:
+        #111;
+
+    border:
+        8px solid #8b744e;
+
+    box-shadow:
+        0 25px 80px rgba(0,0,0,.8);
+
+}
+
+
+/* =========================
+   BACKGROUND IMAGE
+========================= */
+
+.background {
+
+    position: absolute;
+
+    inset: 0;
+
+    background-image:
+        url("theater.jpg");
+
+    background-size: cover;
+
+    background-position:
+        center;
+
+    filter:
+        brightness(.48)
+        saturate(.8);
+
+    transform:
+        scale(1.03);
+
+}
+
+
+/* =========================
+   DARK OVERLAY
+========================= */
+
+.overlay {
+
+    position: absolute;
+
+    inset: 0;
+
+    background:
+        linear-gradient(
+            to bottom,
+            rgba(0,0,0,.05),
+            rgba(0,0,0,.25) 45%,
+            rgba(0,0,0,.82)
+        );
+
+}
+
+
+/* =========================
+   MOONLIGHT
+========================= */
+
+.moonlight {
+
+    position: absolute;
+
+    width: 300px;
+    height: 300px;
+
+    border-radius: 50%;
+
+    top: 0;
+    left: 50%;
+
+    transform:
+        translateX(-50%);
+
+    background:
+        radial-gradient(
+            circle,
+            rgba(255,240,180,.12),
+            transparent 70%
+        );
+
+    filter:
+        blur(15px);
+
+}
+
+
+/* =========================
+   CHARACTER
+========================= */
+
+.character {
+
+    position: absolute;
+
+    left: 50%;
+
+    bottom: 5%;
+
+    transform:
+        translateX(-50%);
+
+    height: 75%;
+
+    max-height: 520px;
+
+    z-index: 5;
+
+    transition:
+        .6s ease;
+
+    filter:
+        drop-shadow(
+            0 15px 15px
+            rgba(0,0,0,.7)
+        );
+
+}
+
+
+/* CHARACTER MOVEMENT */
+
+.character.talk {
+
+    animation:
+        talk .35s ease;
+
+}
+
+@keyframes talk {
+
+    0% {
+        transform:
+            translateX(-50%)
+            translateY(0);
+    }
+
+    50% {
+        transform:
+            translateX(-50%)
+            translateY(-8px);
+    }
+
+    100% {
+        transform:
+            translateX(-50%)
+            translateY(0);
+    }
+
+}
+
+
+/* =========================
+   CHARACTER NAME
+========================= */
+
+.character-name {
+
+    position: absolute;
+
+    left: 50%;
+
+    bottom: 3%;
+
+    transform:
+        translateX(-50%);
+
+    z-index: 8;
+
+    padding:
+        8px 22px;
+
+    background:
+        rgba(10,10,10,.75);
+
+    border:
+        1px solid #bda46f;
+
+    color:
+        #e5cb8a;
+
+    letter-spacing:
+        2px;
+
+    font-size:
+        13px;
+
+}
+
+
+/* =========================
+   DIALOGUE BOX
+========================= */
+
+.dialogue {
+
+    position: absolute;
+
+    left: 50%;
+
+    bottom: 25px;
+
+    transform:
+        translateX(-50%);
+
+    width:
+        min(760px, 85%);
+
+    min-height:
+        145px;
+
+    padding:
+        20px 25px;
+
+    background:
+        rgba(17,18,17,.92);
+
+    border:
+        1px solid #a88b59;
+
+    box-shadow:
+        0 10px 40px rgba(0,0,0,.6);
+
+    z-index: 10;
+
+}
+
+
+/* SPEAKER */
+
+.speaker {
+
+    color:
+        #d9bd78;
+
+    font-size:
+        13px;
+
+    font-weight:
+        bold;
+
+    letter-spacing:
+        2px;
+
+    margin-bottom:
+        10px;
+
+}
+
+
+/* STORY */
+
+#story {
+
+    color:
+        #eee;
+
+    font-size:
+        17px;
+
+    line-height:
+        1.6;
+
+    min-height:
+        55px;
+
+}
+
+
+/* =========================
+   CHOICES
+========================= */
+
+.choices {
+
+    display:
+        flex;
+
+    flex-direction:
+        column;
+
+    gap:
+        7px;
+
+    margin-top:
+        14px;
+
+}
+
+
+.choice {
+
+    border:
+        1px solid #66583e;
+
+    background:
+        rgba(255,255,255,.035);
+
+    color:
+        #d9d1bd;
+
+    padding:
+        9px 14px;
+
+    text-align:
+        left;
+
+    cursor:
+        pointer;
+
+    font-family:
+        inherit;
+
+    transition:
+        .25s;
+
+}
+
+
+.choice:hover {
+
+    background:
+        rgba(190,158,94,.15);
+
+    border-color:
+        #c8a968;
+
+    color:
+        #fff;
+
+    transform:
+        translateX(5px);
+
+}
+
+
+/* =========================
+   NARRATOR
+========================= */
+
+.narrator {
+
+    position: absolute;
+
+    top: 18px;
+
+    left: 50%;
+
+    transform:
+        translateX(-50%);
+
+    color:
+        rgba(255,255,255,.55);
+
+    font-size:
+        11px;
+
+    letter-spacing:
+        3px;
+
+    text-transform:
+        uppercase;
+
+    z-index: 8;
+
+}
+
+
+/* =========================
+   PROGRESS
+========================= */
+
+.progress {
+
+    width:
+        min(800px, 80vw);
+
+    height:
+        5px;
+
+    margin:
+        0 auto 20px;
+
+    background:
+        #292b28;
+
+}
+
+
+.progress-bar {
+
+    height:
+        100%;
+
+    width:
+        0%;
+
+    background:
+        #c6a55e;
+
+    transition:
+        .5s;
+
+}
+
+
+/* =========================
+   END SCREEN
+========================= */
+
+.end {
+
+    position:
+        fixed;
+
+    inset:
+        0;
+
+    background:
+        rgba(5,7,7,.92);
+
+    display:
+        none;
+
+    align-items:
+        center;
+
+    justify-content:
+        center;
+
+    z-index:
+        100;
+
+}
+
+
+.end-card {
+
+    width:
+        min(600px, 90vw);
+
+    padding:
+        40px;
+
+    text-align:
+        center;
+
+    background:
+        #171a18;
+
+    border:
+        1px solid #a98c59;
+
+    box-shadow:
+        0 20px 80px rgba(0,0,0,.8);
+
+}
+
+
+.end-card h1 {
+
+    color:
+        #d8bb77;
+
+    margin-bottom:
+        20px;
+
+}
+
+
+.end-card p {
+
+    color:
+        #c9c6bc;
+
+    line-height:
+        1.7;
+
+    margin-bottom:
+        25px;
+
+}
+
+
+.restart {
+
+    padding:
+        12px 25px;
+
+    background:
+        transparent;
+
+    border:
+        1px solid #b89b61;
+
+    color:
+        #d9bf82;
+
+    cursor:
+        pointer;
+
+    font-family:
+        inherit;
+
+}
+
+
+.restart:hover {
+
+    background:
+        #b89b61;
+
+    color:
+        #111;
+
+}
+
+
+/* =========================
+   MOBILE
+========================= */
+
+@media(max-width:700px) {
+
+    header {
+
+        padding:
+            0 15px;
+
+    }
+
+    .logo {
+
+        font-size:
+            16px;
+
+    }
+
+    .chapter {
+
+        display:
+            none;
+
+    }
+
+    .theater {
+
+        width:
+            96vw;
+
+        height:
+            700px;
+
+        margin-top:
+            15px;
+
+    }
+
+    .character {
+
+        height:
+            55%;
+
+        bottom:
+            35%;
+
+    }
+
+    .dialogue {
+
+        width:
+            92%;
+
+        bottom:
+            15px;
+
+    }
+
+    #story {
+
+        font-size:
+            14px;
+
+    }
+
+}
+
+</style>
+</head>
+
+
+<body>
+
+
+<div class="game">
+
+
+<header>
+
+    <div class="logo">
+        🎭 PANGGUNG PIKIRAN
+    </div>
+
+    <div
+        class="chapter"
+        id="chapter"
+    >
+        BAB 1
+    </div>
+
+</header>
+
+
+<div class="progress">
+
+    <div
+        class="progress-bar"
+        id="progressBar"
+    ></div>
+
+</div>
+
+
+
+<!-- =========================
+     THEATER
+========================= -->
+
+<div class="theater">
+
+
+    <div class="background"></div>
+
+    <div class="overlay"></div>
+
+    <div class="moonlight"></div>
+
+
+    <!-- NARATOR HANYA SEDIKIT -->
+
+    <div
+        class="narrator"
+        id="narrator"
+    >
+        MOONLIGHT THEATER
+    </div>
+
+
+    <!-- CHARACTER -->
+
+    <img
+        src="character.jpg"
+        class="character"
+        id="character"
+        alt="Character"
+    >
+
+
+    <div
+        class="character-name"
+        id="characterName"
+    >
+        HANAKO
+    </div>
+
+
+    <!-- DIALOGUE -->
+
+    <div class="dialogue">
+
+        <div
+            class="speaker"
+            id="speaker"
+        >
+            HANAKO
+        </div>
+
+
+        <div
+            id="story"
+        >
+        </div>
+
+
+        <div
+            class="choices"
+            id="choices"
+        >
+        </div>
+
+    </div>
+
+
+</div>
+
+</div>
+
+
+
+<!-- =========================
+     END
+========================= -->
+
+<div
+    class="end"
+    id="end"
+>
+
+    <div class="end-card">
+
+        <h1 id="endingTitle">
+            🎭 THE END
+        </h1>
+
+        <p id="endingText">
+        </p>
+
+        <button
+            class="restart"
+            onclick="restartGame()"
+        >
+            ↻ Mulai Lagi
+        </button>
+
+    </div>
+
+</div>
+
+
+
+<script>
+
+/* ==================================================
+   PANGGUNG PIKIRAN
+   CHARACTER-DRIVEN STORY
+================================================== */
+
+
+const scenes = [
+
+{
+
+chapter:
+"PROLOG",
+
+speaker:
+"NARATOR",
+
+character:
+"Hanako",
+
+text:
+"Setelah sekolah selesai, kamu menemukan sebuah panggung kecil di ruangan yang seharusnya sudah dikunci. Lampunya menyala sendiri.",
+
+choices:[
+{
+text:"Masuk ke dalam panggung.",
+next:1
+},
+
+{
+text:"Memanggil seseorang.",
+next:2
+}
+
+]
+
+},
+
+
+{
+
+chapter:
+"BAB 1 — ORANG DI BALIK TIRAI",
+
+speaker:
+"HANAKO",
+
+character:
+"Hanako",
+
+text:
+"Kau benar-benar datang juga. Aku sudah menunggumu.",
+
+choices:[
+{
+text:"Menungguku? Untuk apa?",
+next:3
+},
+
+{
+text:"Kamu siapa?",
+next:4
+}
+
+]
+
+},
+
+
+{
+
+chapter:
+"BAB 1 — ORANG DI BALIK TIRAI",
+
+speaker:
+"HANAKO",
+
+character:
+"Hei... jangan berisik. Kalau guru menemukan kita di sini, kita berdua bisa mendapat masalah.",
+
+choices:[
+{
+text:"Kita keluar sekarang.",
+next:5
+},
+
+{
+text:"Aku ingin tahu apa yang ada di panggung ini.",
+next:3
+}
+
+]
+
+},
+
+
+{
+
+chapter:
+"BAB 1 — RAHASIA",
+
+speaker:
+"HANAKO",
+
+character:
+"Tempat ini menyimpan sesuatu yang tidak bisa ditemukan di ruang kelas.",
+
+choices:[
+{
+text:"Sesuatu seperti apa?",
+next:6
+},
+
+{
+text:"Kedengarannya seperti masalah.",
+next:7
+}
+
+]
+
+},
+
+
+{
+
+chapter:
+"BAB 1 — RAHASIA",
+
+speaker:
+"HANAKO",
+
+character:
+"Namaku Hanako. Dan kalau kau bisa melihat panggung ini... mungkin kau juga punya sesuatu yang ingin kau ceritakan.",
+
+choices:[
+{
+text:"Aku tidak punya apa-apa.",
+next:7
+},
+
+{
+text:"Mungkin... ada.",
+next:6
+}
+
+]
+
+},
+
+
+{
+
+chapter:
+"BAB 2 — SETELAH SEKOLAH",
+
+speaker:
+"HANAKO",
+
+character:
+"Semua orang di sekolah punya cerita. Tapi kebanyakan hanya menyimpannya di kepala.",
+
+choices:[
+{
+text:"Aku sering punya ide aneh.",
+next:8
+},
+
+{
+text:"Aku lebih sering memikirkan banyak hal.",
+next:9
+}
+
+]
+
+},
+
+
+{
+
+chapter:
+"BAB 2 — SETELAH SEKOLAH",
+
+speaker:
+"HANAKO",
+
+character:
+"Bagus. Jangan buang ide aneh itu.",
+
+choices:[
+{
+text:"Kenapa?",
+next:10
+},
+
+{
+text:"Memangnya ide aneh bisa berguna?",
+next:10
+}
+
+]
+
+},
+
+
+{
+
+chapter:
+"BAB 2 — SETELAH SEKOLAH",
+
+speaker:
+"HANAKO",
+
+character:
+"Karena sesuatu yang terlihat aneh hari ini bisa menjadi sesuatu yang luar biasa besok.",
+
+choices:[
+{
+text:"Jadi apa yang harus kulakukan?",
+next:10
+}
+
+]
+
+},
+
+
+{
+
+chapter:
+"BAB 3 — PANGGUNG PIKIRAN",
+
+speaker:
+"HANAKO",
+
+character:
+"Bayangkan saja. Kalau sekolah ini adalah sebuah panggung... siapa yang ingin kamu perankan?",
+
+choices:[
+{
+text:"Seseorang yang menciptakan dunia baru.",
+next:11
+},
+
+{
+text:"Seseorang yang mencari jawaban.",
+next:12
+},
+
+{
+text:"Seseorang yang menjelajahi tempat yang belum diketahui.",
+next:13
+}
+
+]
+
+},
+
+
+{
+
+chapter:
+"BAB 3 — PANGGUNG PIKIRAN",
+
+speaker:
+"HANAKO",
+
+character:
+"Kalau begitu, jangan berhenti bertanya. Pertanyaan yang bagus sering kali lebih penting daripada jawaban.",
+
+choices:[
+{
+text:"Aku akan terus bertanya.",
+next:14
+}
+
+]
+
+},
+
+
+{
+
+chapter:
+"BAB 3 — PANGGUNG PIKIRAN",
+
+speaker:
+"HANAKO",
+
+character:
+"Kalau begitu, buatlah sesuatu. Tidak perlu sempurna. Yang penting itu benar-benar milikmu.",
+
+choices:[
+{
+text:"Aku akan mencobanya.",
+next:14
+}
+
+]
+
+},
+
+
+{
+
+chapter:
+"BAB 3 — PANGGUNG PIKIRAN",
+
+speaker:
+"HANAKO",
+
+character:
+"Kalau kau ingin menciptakan dunia sendiri, tidak ada yang melarangmu. Bahkan jika dunia itu hanya hidup di atas selembar kertas.",
+
+choices:[
+{
+text:"Aku ingin melihat dunia itu.",
+next:14
+}
+
+]
+
+},
+
+
+{
+
+chapter:
+"BAB 3 — PANGGUNG PIKIRAN",
+
+speaker:
+"HANAKO",
+
+character:
+"Jadi kau suka mencari jawaban. Menarik. Tapi ingat, tidak semua pertanyaan harus langsung dijawab.",
+
+choices:[
+{
+text:"Kenapa?",
+next:14
+}
+
+]
+
+},
+
+
+{
+
+chapter:
+"BAB 3 — PANGGUNG PIKIRAN",
+
+speaker:
+"HANAKO",
+
+character:
+"Kalau kau terus mencari hal baru, mungkin suatu hari kau akan menemukan sesuatu yang bahkan tidak pernah kau cari.",
+
+choices:[
+{
+text:"Aku suka kemungkinan itu.",
+next:14
+}
+
+]
+
+},
+
+
+{
+
+chapter:
+"AKHIR",
+
+speaker:
+"HANAKO",
+
+character:
+"Besok, ketika kau kembali ke sekolah... jangan lihat gedungnya saja. Lihat semua kemungkinan yang ada di dalamnya.",
+
+choices:[
+
+]
+
+}
+
+];
+
+
+let current = 0;
+
+
+/* =========================
+   ELEMENTS
+========================= */
+
+const speaker =
+    document.getElementById("speaker");
+
+const story =
+    document.getElementById("story");
+
+const choices =
+    document.getElementById("choices");
+
+const chapter =
+    document.getElementById("chapter");
+
+const character =
+    document.getElementById("character");
+
+const characterName =
+    document.getElementById("characterName");
+
+const progress =
+    document.getElementById("progressBar");
+
+const narrator =
+    document.getElementById("narrator");
+
+
+/* =========================
+   SHOW SCENE
+========================= */
+
+function showScene(){
+
+    const scene =
+        scenes[current];
+
+
+    chapter.textContent =
+        scene.chapter;
+
+
+    speaker.textContent =
+        scene.speaker;
+
+
+    characterName.textContent =
+        scene.character;
+
+
+    story.textContent =
+        scene.text;
+
+
+    choices.innerHTML =
+        "";
+
+
+    /* NARATOR HANYA UNTUK SCENE TERTENTU */
+
+    if(scene.speaker === "NARATOR"){
+
+        narrator.style.opacity =
+            "1";
+
+    }else{
+
+        narrator.style.opacity =
+            "0";
+
+    }
+
+
+    /* CHARACTER ANIMATION */
+
+    character.classList.remove(
+        "talk"
+    );
+
+    void character.offsetWidth;
+
+    character.classList.add(
+        "talk"
+    );
+
+
+    /* CHOICES */
+
+    scene.choices.forEach(
+        choice => {
+
+            const button =
+                document.createElement(
+                    "button"
+                );
+
+
+            button.className =
+                "choice";
+
+
+            button.textContent =
+                choice.text;
+
+
+            button.onclick =
+                function(){
+
+                    current =
+                        choice.next;
+
+                    showScene();
+
+                    if(
+                        current ===
+                        scenes.length - 1
+                    ){
+
+                        setTimeout(
+                            showEnding,
+                            800
+                        );
+
+                    }
+
+                };
+
+
+            choices.appendChild(
+                button
+            );
+
+        }
+    );
+
+
+    /* PROGRESS */
+
+    const percent =
+        (
+            current /
+            (scenes.length - 1)
+        ) * 100;
+
+
+    progress.style.width =
+        percent + "%";
+
+}
+
+
+
+/* =========================
+   END
+========================= */
+
+function showEnding(){
+
+    document.getElementById(
+        "endingText"
+    ).textContent =
+        "Mungkin panggung itu tidak pernah benar-benar ajaib. Mungkin semua yang kamu lihat sebenarnya berasal dari imajinasimu sendiri. Tapi sejak malam itu, kamu mulai melihat sekolah dengan cara yang berbeda.";
+
+    document.getElementById(
+        "end"
+    ).style.display =
+        "flex";
+
+}
+
+
+/* =========================
+   RESTART
+========================= */
+
+function restartGame(){
+
+    current = 0;
+
+    document.getElementById(
+        "end"
+    ).style.display =
+        "none";
+
+    showScene();
+
+}
+
+
+/* =========================
+   START
+========================= */
+
+showScene();
+
+</script>
+
+</body>
+</html>
